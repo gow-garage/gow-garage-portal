@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Gow Garage</title>
+  </head>
+  <body>
+    <gow-garage-shell modulo="inicio">
+      <section class="hero">
+        <div class="hero-texto">
+          <p class="sobretitulo">Gow Academy #1 · Kubernetes on-premise + GitOps</p>
+          <h1>Olá, <span id="nome">mecânico(a)</span>!</h1>
+          <p class="hero-desc">
+            Bem-vindo ao <strong>Gow Garage</strong>, o sistema da nossa oficina. Cada módulo é um
+            microserviço com banco próprio, construído por um grupo e entregue no cluster
+            por <strong>GitOps</strong>: push no GitHub → imagem no GHCR → Argo CD → Kubernetes.
+          </p>
+          <div class="hero-placar">
+            <div><strong id="online">–</strong><span>módulos no ar</span></div>
+            <div><strong>4</strong><span>grupos</span></div>
+            <div><strong>3</strong><span>nós no cluster</span></div>
+          </div>
+        </div>
+        <img class="hero-pattern" src="/pattern-gow.png" alt="" />
+      </section>
+
+      <div class="secao-cabecalho">
+        <h2 class="gg-titulo">Módulos da oficina</h2>
+        <span class="gg-texto-suave atualizado" id="atualizado">verificando...</span>
+      </div>
+      <section class="modulos" id="modulos"></section>
+
+      <h2 class="gg-titulo">O fluxo da oficina</h2>
+      <section class="fluxo" aria-label="Fluxo da oficina">
+        <div class="passo">
+          <span class="passo-num">1</span>
+          <h3>Cliente chega</h3>
+          <p>Placa, veículo e o que está acontecendo com o carro.</p>
+        </div>
+        <div class="seta" aria-hidden="true"></div>
+        <div class="passo passo-destaque">
+          <span class="passo-num">2</span>
+          <h3>Orçamento</h3>
+          <p>Monta o orçamento buscando itens nos outros módulos.</p>
+          <div class="passo-sub">
+            <span>Peças <small>preço e estoque</small></span>
+            <span>Serviços <small>mão de obra e tempo</small></span>
+          </div>
+        </div>
+        <div class="seta" aria-hidden="true"></div>
+        <div class="passo">
+          <span class="passo-num">3</span>
+          <h3>Ordem de Serviço</h3>
+          <p>Aprovado, vira OS: baixa as peças do estoque e acompanha a execução.</p>
+        </div>
+        <div class="seta" aria-hidden="true"></div>
+        <div class="passo">
+          <span class="passo-num">4</span>
+          <h3>Financeiro</h3>
+          <p>Lança o recebimento: pendente até o cliente pagar (pix, cartão, dinheiro).</p>
+        </div>
+      </section>
+
+      <p class="rodape-home gg-texto-suave">
+        Cada módulo funciona sozinho — se um cair, os outros continuam. É isso que os cards acima mostram ao vivo.
+      </p>
+    </gow-garage-shell>
+    <script type="module" src="/src/home.js"></script>
+  </body>
+</html>

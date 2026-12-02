@@ -1,0 +1,44 @@
+[
+  {
+    "usuario": "admin",
+    "nome": "Administrador (DEV)",
+    "role": "admin",
+    "grupo": "",
+    "senhaHash": "$2b$10$p2BmQ9xjN4oDta2lL8ETWejffFwYv0D7gHUGeDoXns6HjPn3xZVhq"
+  },
+  {
+    "usuario": "grupo1",
+    "nome": "Grupo 1 — Peças (DEV)",
+    "role": "grupo",
+    "grupo": "pecas",
+    "senhaHash": "$2b$10$xuqcni6zSwhmshHLhFkFs.Fa4MOjDTJ3bG9yV2tLCkFa1vSeu6oD."
+  },
+  {
+    "usuario": "grupo2",
+    "nome": "Grupo 2 — Serviços (DEV)",
+    "role": "grupo",
+    "grupo": "servicos",
+    "senhaHash": "$2b$10$YHdNI0hz65M87cNayTNxjuUDm2EFGBpI7yN4pVZ9O/79QFuK5F3Fa"
+  },
+  {
+    "usuario": "grupo3",
+    "nome": "Grupo 3 — Orçamentos (DEV)",
+    "role": "grupo",
+    "grupo": "orcamentos",
+    "senhaHash": "$2b$10$r8V9w.jNiSTwAAf4JoU8NOW.lW4L4wVIt7ky6ojWwRbTUW5f5DYpq"
+  },
+  {
+    "usuario": "grupo4",
+    "nome": "Grupo 4 — Financeiro (DEV)",
+    "role": "grupo",
+    "grupo": "financeiro",
+    "senhaHash": "$2b$10$gCruTKg64JntrXsrEiGyzuHjlFwATO/Rr/D8NXaxO.1F/lXRz46.a"
+  },
+  {
+    "usuario": "convidado",
+    "nome": "Convidado (DEV)",
+    "role": "convidado",
+    "grupo": "",
+    "senhaHash": "$2b$10$HU1ZyOPkgX1wXkzfLLo.pOE8S8RdNuJl.U.OLXCEz7B9CkUlcAgXC"
+  }
+]

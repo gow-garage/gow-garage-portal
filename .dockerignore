@@ -1,0 +1,13 @@
+frontend/node_modules
+frontend/dist
+# (não usar **/dist: apagaria o dist/ da lib em frontend/vendor/ no build local)
+**/bin
+**/obj
+.git
+.github
+k8s
+tests
+dev
+dev-keys
+scripts
+*.md

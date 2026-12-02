@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Entrar — Gow Garage</title>
+  </head>
+  <body class="pg-login">
+    <main class="login">
+      <section class="login-marca">
+        <img class="login-logo" src="/logo-gow-negativo.png" alt="GOW — Aprimorando Negócios" />
+        <div class="login-chamada">
+          <p class="sobretitulo">Gow Academy #1</p>
+          <h1>Gow <span>Garage</span></h1>
+          <p>O sistema da oficina, construído ao vivo por 4 grupos em um cluster Kubernetes on-premise.</p>
+        </div>
+        <img class="login-pattern" src="/pattern-gow.png" alt="" />
+      </section>
+
+      <section class="login-form-area">
+        <form id="form" class="login-form" novalidate>
+          <h2 class="gg-titulo">Entrar</h2>
+          <p class="gg-texto-suave">Use o usuário do seu grupo — ou <strong>convidado</strong> se você está na plateia.</p>
+
+          <div id="erro" class="gg-alerta gg-alerta-erro" role="alert" hidden></div>
+
+          <div class="gg-campo">
+            <label for="usuario">Usuário</label>
+            <input id="usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+          </div>
+          <div class="gg-campo">
+            <label for="senha">Senha</label>
+            <input id="senha" name="senha" type="password" autocomplete="current-password" required />
+          </div>
+          <button id="entrar" class="gg-btn gg-btn-primario login-botao" type="submit">Entrar</button>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="/src/login.js"></script>
+  </body>
+</html>

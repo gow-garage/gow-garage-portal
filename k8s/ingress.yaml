@@ -1,0 +1,37 @@
+# Portal no caminho "/" dos DOIS hosts do contrato (§2):
+#   academy.gowsolucoes.dev          -> Cloudflare Tunnel (público)
+#   garage.172.17.1.45.nip.io          -> rede do escritório (garage.<IP do CP>.nip.io = garage.172.17.1.45.nip.io)
+# Sem stripPrefix: o portal mora na raiz.
+#
+# Prioridade: o Traefik ordena as rotas pelo TAMANHO da regra (a mais longa ganha),
+# então "/pecas" já venceria "/". Mesmo assim fixamos priority=1 (a menor possível)
+# para o portal nunca "engolir" um módulo.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: api
+  annotations:
+    traefik.ingress.kubernetes.io/router.priority: "1"
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: academy.gowsolucoes.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port:
+                  name: http
+    - host: garage.172.17.1.45.nip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port:
+                  name: http

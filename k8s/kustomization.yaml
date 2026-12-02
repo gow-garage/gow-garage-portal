@@ -1,0 +1,17 @@
+# Portal do Gow Garage — o Argo CD (ApplicationSet) aplica isto no namespace "portal".
+# Placeholders ${...} são preenchidos ao gerar o repo gow-garage-portal (envsubst
+# com 1-cluster/scripts-manuais/config.env) — ver README.md.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: portal
+
+resources:
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+
+# No Deployment a imagem é "app"; o GitHub Actions troca o newTag a cada build.
+images:
+  - name: app
+    newName: ghcr.io/gow-garage/gow-garage-portal      # ghcr.io/<owner>/gow-garage-portal
+    newTag: latest

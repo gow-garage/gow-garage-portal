@@ -1,0 +1,110 @@
+# Portal: login (emite o JWT), home e JWKS. 2 réplicas espalhadas pelos nós.
+# Depende de recursos da PLATAFORMA no namespace portal (não versionados aqui):
+#   ConfigMap "plataforma"      -> envFrom (Jwt__Issuer, Jwt__Audience, Jwt__PublicKeyPem, Modulo...)
+#   Secret    "jwt-signing"     -> chave privada RSA (PEM) na chave "private.pem"
+#   Secret    "portal-usuarios" -> usuários (BCrypt) na chave "usuarios.json"
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  labels:
+    app.kubernetes.io/name: api
+    app.kubernetes.io/part-of: gow-garage
+    app.kubernetes.io/component: portal
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: api
+      app.kubernetes.io/part-of: gow-garage
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: api
+        app.kubernetes.io/part-of: gow-garage
+        app.kubernetes.io/component: portal
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1654          # usuário "app" da imagem aspnet
+        runAsGroup: 1654
+        fsGroup: 1654            # permite ler os Secrets montados (modo 0440)
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: api
+              app.kubernetes.io/part-of: gow-garage
+      # Sai de um nó que caiu em 30s (padrão do Kubernetes: 5 min)
+      tolerations:
+        - key: node.kubernetes.io/not-ready
+          operator: Exists
+          effect: NoExecute
+          tolerationSeconds: 30
+        - key: node.kubernetes.io/unreachable
+          operator: Exists
+          effect: NoExecute
+          tolerationSeconds: 30
+      containers:
+        - name: app
+          image: app               # o kustomize troca pela imagem do GHCR
+          ports:
+            - name: http           # PodMonitor da plataforma raspa /metrics nesta porta
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: plataforma
+          env:
+            - name: Modulo
+              value: portal
+            - name: Jwt__PrivateKeyPath
+              value: /segredos/jwt/private.pem
+            - name: Usuarios__Arquivo
+              value: /segredos/usuarios/usuarios.json
+          volumeMounts:
+            - name: jwt-signing
+              mountPath: /segredos/jwt
+              readOnly: true
+            - name: portal-usuarios
+              mountPath: /segredos/usuarios
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+      volumes:
+        - name: jwt-signing
+          secret:
+            secretName: jwt-signing
+            defaultMode: 0440
+        - name: portal-usuarios
+          secret:
+            secretName: portal-usuarios
+            defaultMode: 0440
+        - name: tmp
+          emptyDir: {}

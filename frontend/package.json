@@ -1,0 +1,17 @@
+{
+  "name": "gow-garage-portal-front",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gow-garage-ui": "github:gow-garage/gow-garage-ui#v1.0.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}

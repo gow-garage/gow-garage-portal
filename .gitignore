@@ -1,0 +1,9 @@
+node_modules/
+dist/
+bin/
+obj/
+*.user
+.vs/
+.vscode/
+.idea/
+frontend/vendor/

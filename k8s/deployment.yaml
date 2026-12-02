@@ -10,7 +10,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   # Nome com produto + módulo -> pods "gow-garage-portal-api-<hash>".
-  # O Service continua "api" (endereço interno http://api.portal.svc).
+  # Service e Ingress usam o mesmo nome (endereço interno http://gow-garage-portal-api.portal.svc).
   name: gow-garage-portal-api
   labels:
     app.kubernetes.io/name: api

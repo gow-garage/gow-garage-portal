@@ -14,4 +14,4 @@ resources:
 images:
   - name: app
     newName: ghcr.io/gow-garage/gow-garage-portal      # ghcr.io/<owner>/gow-garage-portal
-    newTag: fa84f6176ac07d70cb4984bfd700ca6e396fca5b
+    newTag: 5340da064c142df0fa60536bd3bd04c894aa712f

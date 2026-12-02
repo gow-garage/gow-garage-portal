@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "gow-garage-ui": "github:gow-garage/gow-garage-ui#v1.0.0"
+    "gow-garage-ui": "github:gow-garage/gow-garage-ui#v1.0.1"
   },
   "devDependencies": {
     "vite": "^7.0.0"

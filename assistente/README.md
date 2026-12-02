@@ -34,7 +34,7 @@ chmod 600 ~/Cowork/Gow/gow-academy-k8s/2-plataforma/segredos/claude-oauth-token
 export KUBECONFIG=~/.kube/gow-academy
 kubectl -n portal create secret generic assistente-claude \
   --from-file=CLAUDE_CODE_OAUTH_TOKEN=$HOME/Cowork/Gow/gow-academy-k8s/2-plataforma/segredos/claude-oauth-token
-kubectl -n portal rollout restart deploy/api
+kubectl -n portal rollout restart deploy/gow-garage-portal-api
 ```
 
 > A assinatura é **só para o seu teste**. Antes de liberar o chat para outros usuários
@@ -45,7 +45,7 @@ kubectl -n portal rollout restart deploy/api
 kubectl -n portal create secret generic assistente-claude \
   --from-file=ANTHROPIC_API_KEY=$HOME/Cowork/Gow/gow-academy-k8s/2-plataforma/segredos/anthropic-api-key \
   --dry-run=client -o yaml | kubectl apply -f -
-kubectl -n portal rollout restart deploy/api
+kubectl -n portal rollout restart deploy/gow-garage-portal-api
 ```
 Com `ANTHROPIC_API_KEY` o sidecar liga o modo `--bare` sozinho (mais enxuto; não lê OAuth).
 

@@ -93,7 +93,7 @@ podman run --rm -v "$PWD":/w:Z -w /w mcr.microsoft.com/dotnet/sdk:10.0 dotnet te
 
 ## Kubernetes (`k8s/`)
 
-- **Deployment `api`:** 2 réplicas, labels `app.kubernetes.io/name: api` e `app.kubernetes.io/part-of: gow-garage`, porta nomeada `http` e probes em `/healthz`. Lê `envFrom` do ConfigMap `plataforma` e monta os Secrets `jwt-signing` e `portal-usuarios` em `/segredos/...` (modo 0440 e `fsGroup` 1654). Roda como não-root (UID 1654) com root filesystem read-only.
+- **Deployment `gow-garage-portal-api`** (pods `gow-garage-portal-api-*`): 2 réplicas, labels `app.kubernetes.io/name: api` e `app.kubernetes.io/part-of: gow-garage`, porta nomeada `http` e probes em `/healthz`. Lê `envFrom` do ConfigMap `plataforma` e monta os Secrets `jwt-signing` e `portal-usuarios` em `/segredos/...` (modo 0440 e `fsGroup` 1654). Roda como não-root (UID 1654) com root filesystem read-only.
 - **Service `api`:** porta 80 → `http` (8080).
 - **Ingress `api`:** caminho `/` nos dois hosts, `${PUBLIC_HOST}` e `${GARAGE_HOST}`, com `router.priority: "1"`. O Traefik já prioriza a regra mais longa, então `/pecas` vence `/`. A prioridade 1 só garante isso explicitamente.
 

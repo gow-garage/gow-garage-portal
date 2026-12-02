@@ -8,7 +8,7 @@
 //   3. uma instrução por chamada, timeout de 5 s e no máximo LIMITE_LINHAS linhas
 //
 // Conexões: arquivo JSON em $BANCOS_ARQUIVO (Secret assistente-bancos):
-//   { "pecas": "postgresql://leitura:...@db-rw.pecas.svc:5432/app", ... }
+//   { "pecas": "postgresql://leitura:...@gow-garage-pecas-db-rw.pecas.svc:5432/app", ... }
 // =============================================================================
 import { readFileSync } from 'node:fs'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'

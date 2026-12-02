@@ -1,5 +1,5 @@
 # Portal no caminho "/" dos DOIS hosts do contrato (§2):
-#   academy.gowsolucoes.dev          -> Cloudflare Tunnel (público)
+#   garage.gowsolucoes.dev          -> Cloudflare Tunnel (público)
 #   garage.172.17.1.45.nip.io          -> rede do escritório (garage.<IP do CP>.nip.io = garage.172.17.1.45.nip.io)
 # Sem stripPrefix: o portal mora na raiz.
 #
@@ -15,7 +15,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: academy.gowsolucoes.dev
+    - host: garage.gowsolucoes.dev
       http:
         paths:
           - path: /

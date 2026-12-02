@@ -101,7 +101,7 @@ Os placeholders são preenchidos ao gerar o repo, igual ao template dos grupos. 
 
 | Placeholder | Valor |
 |---|---|
-| `${PUBLIC_HOST}` | `academy.gowsolucoes.dev` (confirmar o subdomínio) |
+| `${PUBLIC_HOST}` | `garage.gowsolucoes.dev` (confirmar o subdomínio) |
 | `${GARAGE_HOST}` | `garage.${DOMAIN}` = `garage.172.17.1.45.nip.io` |
 | `${IMAGEM}` | `ghcr.io/${GITHUB_OWNER}/gow-garage-portal` |
 

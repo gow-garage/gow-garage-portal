@@ -8,7 +8,7 @@
 #
 # Precisa de podman ou docker. A lib precisa estar buildada (ui-lib/dist).
 # No repo publicado (gow-garage-portal) basta "docker build ." — lá a
-# dependência é github:<owner>/gow-garage-ui#v1.0.0.
+# dependência é github:<owner>/gow-garage-ui#v1.0.1.
 # =============================================================================
 set -euo pipefail
 PORTAL="$(cd "$(dirname "$0")/.." && pwd)"

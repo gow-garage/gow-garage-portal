@@ -3,7 +3,7 @@
 Portal do **Gow Garage**. Fica no namespace `portal`, no caminho público `/`.
 
 - **Login:** emite o JWT RS256 que todos os módulos validam (contrato §5).
-- **Home:** boas-vindas, status ao vivo dos 4 módulos e o fluxo da oficina. É o que vai para o telão.
+- **Home:** tela do produto (entregável do cliente): saudação, atalhos, módulos e o fluxo da oficina. **Sem status técnico** — a saúde dos módulos é acompanhada no Grafana (dashboard `gow-garage-geral`, no telão).
 - **JWKS:** publica a chave pública.
 
 A entrega segue o mesmo padrão dos grupos: push na `main` → GitHub Actions → imagem
@@ -120,7 +120,7 @@ O Argo CD só sincroniza se existir o AppProject `portal`, criado pela plataform
 3. Em `frontend/package.json`, troque a dependência de dev pela tag publicada:
    ```diff
    - "gow-garage-ui": "file:../../ui-lib"
-   + "gow-garage-ui": "github:<owner>/gow-garage-ui#v1.0.0"
+   + "gow-garage-ui": "github:<owner>/gow-garage-ui#v1.0.1"
    ```
    Depois rode `npm install` e faça commit do `package-lock.json`, removendo a linha dele do `.gitignore`.
 4. Faça push na `main`. O workflow `release` publica a imagem e atualiza o `newTag`.

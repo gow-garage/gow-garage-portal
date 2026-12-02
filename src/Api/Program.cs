@@ -12,6 +12,7 @@
 // Development: dev-keys/ e dev/usuarios.dev.json (ver appsettings.Development.json).
 // =============================================================================
 using System.Threading.RateLimiting;
+using Api.Assistente;
 using Api.Auth;
 using Api.Plataforma;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -83,6 +84,9 @@ builder.Services.AddRateLimiter(o =>
             }));
 });
 
+// ---- Assistente de IA (sidecar do pod) -------------------------------------
+builder.AddAssistente();
+
 // ---- Métricas -> /metrics (Prometheus) — mesmo padrão do template ----------
 builder.Services.AddOpenTelemetry()
     .ConfigureResource(r => r.AddService(modulo))
@@ -138,6 +142,7 @@ app.UseAuthorization();
 app.MapGet("/healthz", () => Results.Ok(new { status = "ok", modulo, pod = Environment.MachineName }));
 app.MapPrometheusScrapingEndpoint("/metrics");
 app.MapAuth();
+app.MapAssistente();
 
 // /api/... inexistente -> 404 (não o index.html)
 app.MapFallback("/api/{**resto}", () => Results.NotFound());

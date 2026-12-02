@@ -2,7 +2,8 @@
 # CI + GitOps do PORTAL (mesmo padrão dos módulos dos grupos). A cada push na main (ou "Run workflow"):
 #   1. builda a imagem (front + API) e publica no GHCR:
 #        ghcr.io/<owner>/gow-garage-portal:<sha do commit>
-#   2. troca o newTag em k8s/kustomization.yaml e faz commit
+#      ghcr.io/<owner>/gow-garage-portal-assistente:<sha> (sidecar do assistente de IA)
+#   2. troca o newTag (das duas imagens) em k8s/kustomization.yaml e faz commit
 #   3. o Argo CD vê o commit e atualiza os pods (em até ~3 min)
 #
 # Sem loop: o commit do passo 2 é feito com o GITHUB_TOKEN (commits desse token
@@ -59,6 +60,20 @@ jobs:
             org.opencontainers.image.revision=${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Build e push — sidecar do assistente (Claude Code + MCP do banco)
+        uses: docker/build-push-action@v6
+        with:
+          context: assistente
+          push: true
+          tags: |
+            ${{ env.IMG }}-assistente:${{ github.sha }}
+            ${{ env.IMG }}-assistente:latest
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=assistente
+          cache-to: type=gha,mode=max,scope=assistente
 
       - name: GitOps — nova tag em k8s/kustomization.yaml
         run: |

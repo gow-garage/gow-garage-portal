@@ -1,5 +1,6 @@
 import { usuario } from 'gow-garage-ui'
 import './portal.css'
+import { iniciarAssistente } from './assistente.js'
 
 // Home do produto (entregável do cliente): atalhos e módulos.
 // Saúde dos módulos NÃO aparece aqui — isso é acompanhado no Grafana.
@@ -76,3 +77,5 @@ document.querySelector('#modulos').innerHTML = MODULOS.map(
     </div>
   </article>`
 ).join('')
+
+iniciarAssistente()

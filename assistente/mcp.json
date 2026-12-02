@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "banco": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/opt/assistente/mcp-banco.mjs"]
+    }
+  }
+}

@@ -3,6 +3,9 @@
 #   ConfigMap "plataforma"      -> envFrom (Jwt__Issuer, Jwt__Audience, Jwt__PublicKeyPem, Modulo...)
 #   Secret    "jwt-signing"     -> chave privada RSA (PEM) na chave "private.pem"
 #   Secret    "portal-usuarios" -> usuários (BCrypt) na chave "usuarios.json"
+#   Secret    "assistente-bancos" -> conexões SOMENTE LEITURA dos bancos (bancos.json)
+#   Secret    "assistente-claude" -> OPCIONAL, criado à mão (ver assistente/README.md):
+#                                    ANTHROPIC_API_KEY ou CLAUDE_CODE_OAUTH_TOKEN (teste)
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -97,6 +100,40 @@ spec:
             readOnlyRootFilesystem: true
             capabilities:
               drop: ["ALL"]
+        # Assistente de IA: Claude Code + MCP somente leitura. Escuta só em
+        # 127.0.0.1:8090 (a API acima repassa o chat). NÃO monta a chave do JWT.
+        - name: assistente
+          image: assistente        # o kustomize troca pela imagem do GHCR
+          env:
+            - name: BANCOS_ARQUIVO
+              value: /segredos/bancos/bancos.json
+            - name: ASSISTENTE_MODELO
+              value: claude-opus-5-5
+          envFrom:
+            - secretRef:
+                name: assistente-claude
+                optional: true     # sem ele o chat mostra "aguardando credencial"
+          volumeMounts:
+            - name: assistente-bancos
+              mountPath: /segredos/bancos
+              readOnly: true
+            - name: assistente-home
+              mountPath: /home/assistente
+            - name: tmp-assistente
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          securityContext:
+            runAsUser: 1000        # usuário "node" da imagem
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
       volumes:
         - name: jwt-signing
           secret:
@@ -107,4 +144,12 @@ spec:
             secretName: portal-usuarios
             defaultMode: 0440
         - name: tmp
+          emptyDir: {}
+        - name: assistente-bancos
+          secret:
+            secretName: assistente-bancos
+            defaultMode: 0440
+        - name: assistente-home
+          emptyDir: {}
+        - name: tmp-assistente
           emptyDir: {}

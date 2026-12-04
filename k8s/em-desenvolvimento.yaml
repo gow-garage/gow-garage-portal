@@ -1,0 +1,17 @@
+# Página "em desenvolvimento" para módulo sem pod pronto (deploy subindo ou quebrado).
+# Com o Service do módulo criado e nenhum pod pronto, o Traefik responde 503
+# (allowEmptyServices); este middleware troca a resposta 502/503/504 pela página
+# /em-desenvolvimento.html do portal, mantendo o status. Os Ingress dos módulos o usam:
+#   traefik.ingress.kubernetes.io/router.middlewares: portal-em-desenvolvimento@kubernetescrd,...
+# (Módulo SEM Service cai direto no portal: ver src/Api/EmDesenvolvimento.cs.)
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: em-desenvolvimento
+spec:
+  errors:
+    status: ["502-504"]
+    service:
+      name: gow-garage-portal-api
+      port: 80
+    query: /em-desenvolvimento.html

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Em desenvolvimento — Gow Garage</title>
+  </head>
+  <body>
+    <!-- Servida em /<modulo>/ enquanto o módulo não está no ar (status 503):
+         sem Service o pedido cai no portal (src/Api/EmDesenvolvimento.cs); com Service mas
+         sem pod pronto, o middleware errors do Traefik (k8s/em-desenvolvimento.yaml) busca
+         esta página no portal. O módulo vem do caminho da URL (src/em-desenvolvimento.js). -->
+    <gow-garage-shell modulo="inicio">
+      <section class="em-dev">
+        <div class="em-dev-texto">
+          <p class="sobretitulo">Em desenvolvimento</p>
+          <h1><span class="em-dev-icone" id="icone" aria-hidden="true"></span><span id="nome">Novo módulo</span></h1>
+          <p class="em-dev-desc">
+            Nossa equipe está preparando esta parte do Gow Garage. Em breve ela estará disponível aqui,
+            no mesmo endereço.
+          </p>
+          <p class="em-dev-oque" id="oque" hidden></p>
+          <div class="em-dev-acoes">
+            <a class="gg-btn gg-btn-primario" href="/">Voltar ao início</a>
+          </div>
+        </div>
+        <img class="em-dev-pattern" src="/pattern-gow.png" alt="" />
+      </section>
+    </gow-garage-shell>
+    <script type="module" src="/src/em-desenvolvimento.js"></script>
+  </body>
+</html>

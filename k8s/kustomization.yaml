@@ -9,6 +9,7 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
+  - em-desenvolvimento.yaml
 
 # No Deployment a imagem é "app"; o GitHub Actions troca o newTag a cada build.
 images:

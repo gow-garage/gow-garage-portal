@@ -12,6 +12,7 @@
 // Development: dev-keys/ e dev/usuarios.dev.json (ver appsettings.Development.json).
 // =============================================================================
 using System.Threading.RateLimiting;
+using Api;
 using Api.Assistente;
 using Api.Auth;
 using Api.Plataforma;
@@ -133,6 +134,9 @@ app.UseStaticFiles(new StaticFileOptions
             c.Context.Response.Headers.CacheControl = "no-cache";
     },
 });
+
+// /<modulo>/... de módulo que ainda não está no ar -> página "em desenvolvimento" (503)
+app.UsarPaginaEmDesenvolvimento();
 
 app.UseRateLimiter();
 app.UseAuthentication();

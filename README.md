@@ -101,7 +101,7 @@ Os placeholders são preenchidos ao gerar o repo, igual ao template dos grupos. 
 
 | Placeholder | Valor |
 |---|---|
-| `${PUBLIC_HOST}` | `garage.gowsolucoes.dev` (confirmar o subdomínio) |
+| `${PUBLIC_HOST}` | `garage.gowsolucoes.dev` |
 | `${GARAGE_HOST}` | `garage.${DOMAIN}` = `garage.172.17.1.45.nip.io` |
 | `${IMAGEM}` | `ghcr.io/${GITHUB_OWNER}/gow-garage-portal` |
 
@@ -112,6 +112,19 @@ for f in k8s/*.yaml; do envsubst '${PUBLIC_HOST} ${GARAGE_HOST} ${IMAGEM}' < "$f
 ```
 
 O Argo CD só sincroniza se existir o AppProject `portal`, criado pela plataforma.
+
+### Página "em desenvolvimento" (módulo que ainda não está no ar)
+`/<modulo>/` mostra **"<Módulo> — em desenvolvimento"** (status 503, dentro do shell, com o que o
+módulo vai ter e "Voltar ao início"), nos dois casos em que o módulo não responde:
+
+| Situação | Quem responde |
+|---|---|
+| Módulo **sem Service** (repo só com o Ingress, ou ainda sem repo) | O Traefik descarta a rota do módulo e o pedido cai no portal: `src/Api/EmDesenvolvimento.cs` |
+| Service **sem pod pronto** (subindo, CrashLoop) | Middleware `errors` `portal-em-desenvolvimento` (`k8s/em-desenvolvimento.yaml`), referenciado no Ingress de cada módulo; troca 502/503/504 pela página |
+
+Chamadas de API (`/<modulo>/api/...` ou sem `Accept: text/html`) recebem 503 em JSON (problem details).
+Nome e descrição vêm de `frontend/src/modulos.js`; módulo que não está lá (ex.: criado pelo
+Backstage) aparece com o nome do caminho.
 
 ## Publicar (repo `gow-garage-portal`)
 
